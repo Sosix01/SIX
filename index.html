@@ -13,7 +13,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid 
 nav b{margin-right:8px;white-space:nowrap}nav button{border:0;background:none;white-space:nowrap}nav button.on{background:var(--a);color:var(--a2);font-weight:600}
 main{padding:10px;max-width:1200px;margin:auto}section{display:none}section.on{display:block}
 .sale{display:grid;grid-template-columns:1fr 360px;gap:12px}
-.mi img{width:100%;height:72px;object-fit:cover;border-radius:8px;margin-bottom:6px}.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.chip{white-space:nowrap;border-radius:99px}.chip.on{background:var(--t);color:var(--bg)}
+.mi img{width:100%;height:72px;object-fit:cover;border-radius:8px;margin-bottom:6px}.lgp{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}.lgp.on{display:flex}.lgc{width:100%;max-width:360px;text-align:center}.lgc h1{font-size:30px;margin:0 0 4px}.lgc input{border-radius:14px;padding:14px 16px;margin-bottom:10px;text-align:left}.pill{width:100%;border-radius:99px;padding:14px;margin-bottom:10px;font-weight:600}#lx{color:var(--r);min-height:1.4em;margin:6px 0 12px;font-size:15px}.dv{display:flex;align-items:center;gap:10px;color:var(--m);font-size:14px;margin:6px 0 14px}.dv:before,.dv:after{content:"";flex:1;border-top:1px solid var(--b)}.lk{border:0;background:none;color:var(--m);text-decoration:underline;margin-top:4px}.spin{width:28px;height:28px;border:3px solid var(--b);border-top-color:var(--a);border-radius:50%;margin:20px auto;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}[hidden]{display:none!important}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.chip{white-space:nowrap;border-radius:99px}.chip.on{background:var(--t);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .mi{text-align:left;padding:12px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}.mi span{color:var(--a);font-weight:800}
 .cart{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:56px;max-height:calc(100vh - 70px)}
@@ -39,7 +40,8 @@ h2,h3{margin:.2em 0 .5em}.m{color:var(--m)}.void{text-decoration:line-through;op
 .qg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.qg{grid-template-columns:1fr}}.qc{background:var(--c);border:1px solid var(--b);border-left:8px solid var(--w);border-radius:12px;padding:12px;margin-bottom:8px}.qc.rd{border-left-color:var(--a)}.qn{font-size:34px;font-weight:800;line-height:1}.tg{font-size:13px;border-radius:99px;padding:1px 9px;background:var(--y);color:var(--w)}.tg.pd{background:var(--a);color:var(--a2)}#qb:not(:empty){background:var(--r);color:#fff;border-radius:99px;padding:0 7px;font-size:13px;margin-left:5px}
 @media print{body *{visibility:hidden}.rc,.rc *{visibility:visible}.rc{position:absolute;left:0;top:0;width:100%}}
 </style></head><body>
-<div class="ov on" id="lg" style="z-index:100"><div class="md"><h2>POS ร้านค้า</h2><p class="m">เข้าสู่ระบบหรือสมัครสมาชิกเพื่อใช้งานร้านของคุณ</p><input id="le" type="email" placeholder="อีเมล" autocomplete="username"><br><br><input id="lp" type="password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" autocomplete="current-password"><p id="lx" style="color:var(--r)"></p><div class="row"><button class="p" id="li">เข้าสู่ระบบ</button><button id="lr">สมัครสมาชิก</button></div><br><button style="width:100%" id="lgg">เข้าสู่ระบบด้วย Google</button><br><br><button style="width:100%" id="lf">ลืมรหัสผ่าน</button></div></div>
+<div class="lgp on" id="lg"><div class="lgc"><h1>POS ร้านค้า</h1><p class="m" id="lsub">กำลังตรวจสอบสถานะ...</p><div class="spin" id="lsp"></div><p id="lx" role="status"></p>
+<div id="lbox" hidden><input id="le" type="email" placeholder="อีเมล" autocomplete="username"><input id="lp" type="password" placeholder="รหัสผ่าน (อย่างน้อย 6 ตัว)" autocomplete="current-password"><button class="pill p" id="li">เข้าสู่ระบบ</button><button class="pill" id="lr">สมัครสมาชิก</button><div class="dv">หรือ</div><button class="pill" id="lgg"><b style="color:#4285f4">G</b>&nbsp; เข้าสู่ระบบด้วย Google</button><button class="lk" id="lf">ลืมรหัสผ่าน?</button></div></div></div>
 <nav><b id="sn"></b><button data-t="sale">ขาย</button><button data-t="queue">คิว<span id="qb"></span></button><button data-t="bills">บิล</button><button data-t="rep">รายงาน</button><button data-t="menu">เมนู</button><button data-t="set">ตั้งค่า</button></nav>
 <main>
 <section id="sale"><div class="sale"><div><input id="sq" placeholder="ค้นหาเมนู" oninput="q=this.value;rGrid()"><div class="chips" id="cats"></div><div class="grid" id="grid"></div></div>
@@ -159,27 +161,28 @@ const cfg={apiKey:"AIzaSyAaQR6B_1HMVNwm7qo-Co6Yu1JYDRLcAMU",authDomain:"tes55-93
 /* ============================================ */
 const g=i=>document.getElementById(i),E={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/invalid-email':'รูปแบบอีเมลไม่ถูกต้อง','auth/email-already-in-use':'อีเมลนี้สมัครแล้ว','auth/weak-password':'รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัว)','auth/network-request-failed':'เชื่อมต่ออินเทอร์เน็ตไม่ได้','auth/too-many-requests':'ลองบ่อยเกินไป รอสักครู่','auth/missing-password':'กรอกรหัสผ่าน','auth/popup-closed-by-user':'','auth/cancelled-popup-request':'','auth/popup-blocked':'เบราว์เซอร์บล็อกหน้าต่างล็อกอิน กรุณาอนุญาตป๊อปอัป','auth/operation-not-allowed':'ยังไม่ได้เปิดการล็อกอินวิธีนี้ใน Firebase','auth/unauthorized-domain':'โดเมนนี้ยังไม่ได้เพิ่มใน Authorized domains ของ Firebase'};
 const em=e=>{g('lx').textContent=e.code in E?E[e.code]:'เกิดข้อผิดพลาด ('+e.code+')'};
-let db,au,U,last='',unsub;const cl=o=>JSON.parse(JSON.stringify(o));
+let db,au,U,last='',unsub,ready=0;const showForm=()=>{g('lbox').hidden=false;g('lsp').hidden=true;g('lsub').textContent='เข้าสู่ระบบหรือสมัครสมาชิกเพื่อใช้งานร้านของคุณ'},showLoad=t=>{g('lbox').hidden=true;g('lsp').hidden=false;g('lsub').textContent=t};const cl=o=>JSON.parse(JSON.stringify(o));
 const sd=(p,o)=>setDoc(doc(db,'shops',U,...p),cl(o)).catch(e=>alert('บันทึกขึ้นระบบไม่สำเร็จ: '+(e.code||e.message)));
 window.FB={main:o=>{if(!U)return;const p=pick(o),j=JSON.stringify(p);if(j==last)return;last=j;sd([],p)},
 bill:b=>U&&sd(['bills',b.ts+'_'+b.id],b),
 img:(id,d)=>U&&(d?sd(['imgs',String(id)],{d}):deleteDoc(doc(db,'shops',U,'imgs',String(id))).catch(()=>{})),
 out:()=>{if(confirm('ออกจากระบบ?'))signOut(au)}};
-if(!cfg.apiKey)g('lx').textContent='ยังไม่ได้ใส่ค่า Firebase ในไฟล์ (ดูขั้นตอนตั้งค่า)';
+if(!cfg.apiKey){showForm();g('lx').textContent='ยังไม่ได้ใส่ค่า Firebase ในไฟล์ (ดูขั้นตอนตั้งค่า)'}
 else{const app=initializeApp(cfg);au=getAuth(app);db=getFirestore(app);
 const em1=()=>g('le').value.trim();
 g('li').onclick=()=>signInWithEmailAndPassword(au,em1(),g('lp').value).catch(em);
 g('lr').onclick=()=>createUserWithEmailAndPassword(au,em1(),g('lp').value).catch(em);
 g('lgg').onclick=()=>signInWithPopup(au,new GoogleAuthProvider()).catch(em);
 g('lf').onclick=()=>em1()?sendPasswordResetEmail(au,em1()).then(()=>{g('lx').textContent='ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลแล้ว'}).catch(em):(g('lx').textContent='กรอกอีเมลก่อน');
-onAuthStateChanged(au,async u=>{if(unsub){unsub();unsub=0}
-if(!u){U=null;reset();g('lp').value='';g('lg').classList.add('on');return}
-U=u.uid;g('lx').textContent='กำลังโหลดข้อมูล...';
+setTimeout(()=>{if(!ready){showForm();g('lx').textContent='เชื่อมต่อช้า ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'}},8000);
+onAuthStateChanged(au,async u=>{ready=1;if(unsub){unsub();unsub=0}
+if(!u){U=null;reset();g('lp').value='';g('lg').classList.add('on');showForm();return}
+U=u.uid;g('lx').textContent='';showLoad('กำลังโหลดข้อมูลร้าน...');
 try{const ms=await getDoc(doc(db,'shops',U)),since=Date.now()-366*864e5,
 bs=await getDocs(query(collection(db,'shops',U,'bills'),where('ts','>=',since))),is=await getDocs(collection(db,'shops',U,'imgs')),imgs={};
 is.forEach(d=>imgs[d.id]=d.data().d);const m=ms.exists()?ms.data():null;last=m?JSON.stringify(pick(m)):'';
 boot(U,u.email,m,bs.docs.map(d=>d.data()),imgs);g('lg').classList.remove('on');g('lx').textContent='';
 unsub=onSnapshot(doc(db,'shops',U),s=>{if(!s.exists()||s.metadata.hasPendingWrites)return;const m=s.data(),j=JSON.stringify(pick(m));if(j==last)return;last=j;remote(m)})}
-catch(e){g('lx').textContent='โหลดข้อมูลไม่สำเร็จ: '+(e.code||e.message)}})}
+catch(e){g('lg').classList.add('on');showForm();g('lx').textContent=e.code=='permission-denied'?'โหลดข้อมูลไม่ได้: ยังไม่ได้ตั้ง Rules ของ Firestore':'โหลดข้อมูลไม่สำเร็จ: '+(e.code||e.message)}})}
 </script>
 </body></html>
